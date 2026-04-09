@@ -1,0 +1,76 @@
+.loading-screen-wrapper {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0f172a; /* Slate 900 for modern dark mode */
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #ffffff;
+}
+
+.loader-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.brand {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    display: flex;
+    overflow: hidden;
+}
+
+.brand span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+/* Staggered text animation */
+.brand .z { animation-delay: 0.1s; color: #3b82f6; } /* Blue */
+.brand .o { animation-delay: 0.2s; color: #60a5fa; } /* Light Blue */
+.brand .r { animation-delay: 0.3s; color: #ffffff; }
+.brand .v { animation-delay: 0.4s; color: #ffffff; }
+.brand .y { animation-delay: 0.5s; color: #ffffff; }
+.brand .n { animation-delay: 0.6s; color: #ffffff; }
+.brand .Pay { 
+    animation-delay: 0.7s; 
+    color: #10b981; /* Emerald */
+    margin-left: 2px;
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Simple modern spinner */
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    border-top-color: #3b82f6;
+    animation: spin 1s ease-in-out infinite;
+    opacity: 0;
+    animation-fill-mode: forwards;
+    animation-delay: 1.2s; /* Starts spinning after text animates */
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+    0% { opacity: 1; transform: rotate(0deg); }
+    100% { opacity: 1; transform: rotate(360deg); }
+}
